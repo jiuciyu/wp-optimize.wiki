@@ -1,0 +1,77 @@
+
+//主题路径相关函数
+define('JIUCIYU_THEME_ROOT_URL', GET_THEME_ROOT_URL());//输出：https://www.solagirl.net/wp-content/themes
+define('JIUCIYU_THEME_ROOT', GET_THEME_ROOT());////输出：<tt>/home/user/public_html/wp-content/themes</tt>
+define('JIUCIYU_THEME_ROOTs', GET_THEME_ROOTs());//输出：/themes
+define('JIUCIYU_STYLESHEET_DIRECTORY', GET_STYLESHEET_DIRECTORY());//获取当前启用的主题目录的服务器绝对路径，例如:/home/user/public_html/wp-content/themes/twentyeleven
+/*
+可以用来include文件，例如
+<?php include( get_stylesheet_directory() . '/includes/myfile.php'); ?>
+*/
+define('JIUCIYU_STYLESHEET_DIRECTORY_URI', GET_STYLESHEET_DIRECTORY_URI());
+/*
+获取当前启用的主题目录的URI，例如
+echo get_stylesheet_directory_uri();
+//输出：https://www.solagirl.net/wp-content/themes/twentyeleven
+可以使用在需要主题目录URI的场合，例如图片
+<img src="<?php echo get_stylesheet_directory_uri() ?>/images/aternus.png" alt="" title="" width="" height="" />
+*/
+define('JIUCIYU_TEMPLATE_DIRECTORY_URI', GET_TEMPLATE_DIRECTORY_URI());//如果当前启用的主题是一个child theme，该函数返回parent theme的主题目录URI，用法与get_stylesheet_directory_uri()类似。
+define('JIUCIYU_images', GET_TEMPLATE_DIRECTORY());//如果当前启用的主题是一个child theme，该函数返回parent theme的主题目录的服务器绝对路径，用法与get_stylesheet_directory()类似。
+
+define('JIUCIYU_images', GET_TEMPLATE());//获取当前启用主题的主题目录名称，例如现在启用的主题为twentyeleven，则 echo get_stylesheet();  输出：twentyeleven
+define('JIUCIYU_images', GET_STYLESHEET());//获取当前启用主题的主题目录名称，与get_template()的区别是，如果用了child theme，则返回child theme的目录名称。
+
+
+//插件路径相关函数
+define('JIUCIYU_ADMIN', plugins_url());////输出：https://www.solagirl.net/wp-content/plugins
+define('JIUCIYU_PLUGIN_URL', plugins_url('', __FILE__));//输出：https://www.solagirl.net/wp-content/plugins/myplugin
+define('JIUCIYU_PLUGIN_FILE', plugins_url('js/myscript.js',__FILE__));//输出：https://www.solagirl.net/wp-content/plugins/myplugin/js/myscript.js
+define('JIUCIYU_PLUGIN_DIR', plugin_dir_url( __FILE__ ));//输出：https://www.solagirl.net/wp-content/plugins/myplugin/   注意结尾有反斜杠。
+define('JIUCIYU_PLUGIN_FILE',  PLUGIN_DIR_PATH());//输出：/home/user/public_html/wp-content/plugins/myplugin/
+/*
+可以用来引用文件，例如
+<?php
+define( 'MYPLUGINNAME_PATH', plugin_dir_path(__FILE__) );
+require MYPLUGINNAME_PATH . 'includes/class-metabox.php';
+require MYPLUGINNAME_PATH . 'includes/class-widget.php';
+?>
+*/
+define('JIUCIYU_PLUGIN_DIR', PLUGIN_BASENAME());//返回调用该函数的插件文件名称（包含插件路径）
+
+/*
+例如在插件myplugin下的myplugin.php文件中调用该函数，结果如下
+echo plugin_basename(__FILE__);
+//输出：myplugin/myplugin.php
+如果在myplugin/include/test.php文件中调用（test.php通过include引用到myplugin.php中），结果如下
+echo plugin_basename(__FILE__);
+//输出：myplugin/include/test.php
+*/
+
+//路径相关常量
+define('JIUCIYU_SITE_URL', site_url());//假设WordPress安装在https://www.solagirl.net/wordpress下输出：https://www.solagirl.net/wordpress
+define('JIUCIYU_HOME_URL', home_url());//输出: https://www.solagirl.net
+define('JIUCIYU_images', home_url('/images/'));//输出：https://www.solagirl.net/images/
+define('JIUCIYU_ADMIN', admin_url());//输出：https://www.solagirl.net/wp-admin/
+define('JIUCIYU_content', content_url());//输出：https://www.solagirl.net/wp-content
+define('JIUCIYU_content', WP_CONTENT_DIR);//wp-content服务器绝对路径/home/user/public_html/wp-contentt
+define('JIUCIYU_includes', includes_url( '/js/'));//输出：https://www.solagirl.net/wp-includes/js/
+define('JIUCIYU_upload', wp_upload_dir());
+/*
+* 'path' - 上传目录的服务器绝对路径，通常以反斜杠（/）开头
+* 'url' - 上传目录的完整URL
+* 'subdir' - 子目录名称，通常是以年/月形式组织的目录地址，例如/2012/07
+* 'basedir' - 上传目录的服务器绝对路径，不包含子目录
+* 'baseurl' - 上传目录的完整URL，不包含子目录
+* 'error' - 报错信息.
+$upload_dir = wp_upload_dir();
+echo $upload_dir['baseurl'];
+ 
+//输出：https://www.solagirl.net/wp-content/uploads
+*/
+define('JIUCIYU_PLUGIN_FILE', WP_PLUGIN_DIR);//插件目录的服务器绝对路径，例如/home/user/public_html/wp-content/plugins
+define('JIUCIYU_PLUGIN_FILE',  WP_PLUGIN_URL);//https://www.solagirl.net/wp-content/plugins
+
+define('JIUCIYU_PLUGIN_FILE',  TEMPLATEPATH);///home/user/public_html/wp-content/themes/twentyeleven
+
+define('JIUCIYU_PLUGIN_FILE',  STYLESHEETPATH);//当前启用主题目录的服务器绝对路径，相当于get_stylesheet_directory()，与TEMPLATEPATH的区别在于如果使用child theme，该常量指向child theme目录。
